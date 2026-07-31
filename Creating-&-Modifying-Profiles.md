@@ -6,28 +6,31 @@ The directory structure looks something like this;
 ```
 - 📂.dotulous/
         - 📄 meta.json
-	- 📂 ProfileOne
+        - 📂 ProfileOne
                 - 📄 config-file.json
                 - 📄 another-config-file.json
-		- 📄 manifest.json
-	- 📂 ProfileTwo
+                - 📄 manifest.json
+        - 📂 ProfileTwo
                 - 📄 config-file.json
                 - 📄 another-config-file.json
-		- 📄 manifest.json
+                - 📄 manifest.json
 ```
 
 - The `meta.json` file should **never** be modified manually, only ever by Dotulous itself. It is how Dotulous tracks what profile is currently loaded to the system, and what profiles are trusted.
 - Profiles are stored per-folder, with the `manifest.json` being the defininig file that Dotulous uses to load your profile. Your profile-specific configurations go here.
 
 ## Creating/Modifying Profiles
-To create a *new* profile, run `dotulous create {name}` with your chosen name in-place of `{name}`. This will create a new profile directory as well as it's `manifest.json`.
+To create a new profile, run `dotulous create {name}` with your chosen name in-place of `{name}`. This will create a new profile directory as well as it's `manifest.json`.
 If your modifying an already-existing profile you can just modify it directly in the directory, no need to re-run `create`.
 
 As explained prior, the `manifest.json` file is what Dotulous uses to load your profile. In that file, you'll need to define the following.
 - The name of the profile.
 - `manifest_path` and `repo_path` can be ignored, these are set by Dotulous internally.
-- The `files` array is the most important, this is what files should be sent where inside your system when the profile gets loaded. The key is the config file `relative to the profile folder`, and the value is where the file will get symlinked to *relative to the user's `$HOME` folder.* These symlinked files are then deleted once the profile is unloaded.
-- The `pre_commands`, `post_commands` and `removal_commands` are system commands ran inside of a new `sh` shell, ran pre-load, post-load and post-removal respectively.
+- The `files` array is the most important, this is what files should be sent where inside your system when the profile gets loaded. The key is the config file *relative to the profile folder*, and the value is where the file will get symlinked to *relative to the user's `$HOME` folder.* These symlinked files are then removed once the profile is unloaded.
+- The `pre_commands`, `post_commands` and `removal_commands` are system commands ran inside of a new `sh` shell for restarting applications or reloading environments.
+    - `pre_commands` run before the profile is loaded.
+    - `post_commands` run after the profile is loaded.
+    - `removal_commands` run to remove/unload the profile.
 
 
 Here's an example profile setup from my personal configuration;
